@@ -1,0 +1,31 @@
+.column-resizer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 8px;
+  height: 100%;
+  cursor: col-resize;
+  user-select: none;
+  z-index: 10;
+}
+
+.resizer-line {
+  width: 2px;
+  height: 100%;
+  background-color: transparent;
+  margin-left: 3px;
+  transition: background-color 0.2s;
+}
+
+.column-resizer:hover .resizer-line {
+  background-color: #007bff;
+}
+
+.column-resizer:active .resizer-line {
+  background-color: #0056b3;
+}
+
+.column-resizer {
+  -ms-touch-action: none;
+  touch-action: none;
+}
