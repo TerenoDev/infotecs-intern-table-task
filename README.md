@@ -1,16 +1,91 @@
-# React + Vite
+# User Management Table
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Интерактивная таблица пользователей с возможностью фильтрации, сортировки, изменения ширины колонок и просмотра детальной информации. Проект выполнен в рамках отборочного задания на стажировку в Infotecs.
 
-Currently, two official plugins are available:
+**[Демо](https://TerenoDev.github.io/infotecs-intern-table-task)**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Внешний вид
 
-## React Compiler
+<img width="1918" height="966" alt="Снимок экрана 2026-07-23 095800" src="https://github.com/user-attachments/assets/7766a432-fece-48b1-b99c-02caf9315766" />
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## О проекте
 
-## Expanding the ESLint configuration
+Одностраничное приложение (SPA) для отображения и управления списком пользователей. Данные загружаются с публичного API [DummyJSON](https://dummyjson.com). Интерфейс адаптирован для удобной работы с большим объёмом информации: реализованы фильтрация по нескольким полям, сортировка по клику на заголовок столбца, пагинация и изменение ширины колонок перетаскиванием. При клике на строку открывается модальное окно с расширенной информацией о пользователе.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Проект построен на **React** с использованием **Vite** для быстрой сборки и разработки.
+
+## Функциональные возможности
+
+| Возможность | Описание |
+|-------------|----------|
+| **Таблица пользователей** | Отображение ключевых данных: ФИО, возраст, пол, телефон, email, страна, город |
+| **Фильтрация** | Поиск по имени, фамилии, возрасту, полу и номеру телефона |
+| **Сортировка** | По клику на заголовок столбца (ФИО, возраст, пол, телефон) — по возрастанию/убыванию |
+| **Изменение ширины колонок** | Перетаскивание границ колонок мышью |
+| **Пагинация** | По 10 записей на страницу с умной навигацией |
+| **Детальная карточка** | Модальное окно с полной информацией о пользователе (рост, вес, адрес и др.) |
+| **Сброс фильтров** | Одна кнопка для очистки всех фильтров и сброса сортировки |
+| **Адаптивность** | Базовый адаптивный дизайн |
+
+## Технологический стек
+
+- **React 19** — библиотека для построения пользовательских интерфейсов
+- **Vite** — инструмент сборки и сервер разработки
+- **Hooks** (`useState`, `useEffect`, `useMemo`, `useCallback`) — управление состоянием и оптимизация
+- **Кастомный хук `useFetch`** — инкапсуляция логики загрузки данных
+- **CSS** — стилизация компонентов (без внешних UI-библиотек)
+- **GitHub Pages** — деплой
+
+## Особенности реализации
+
+- **Изменение ширины колонок** реализовано через обработку событий `mousedown` / `mousemove` / `mouseup` с вычислением delta и обновлением состояния ширины для каждой колонки.
+- **Фильтрация** происходит на стороне клиента по нескольким полям одновременно (регистронезависимый поиск по строке).
+- **Сортировка** — сравнивающая функция с учётом типов данных (числа, строки).
+- **Пагинация** — вычисление `startIndex` и `endIndex` на основе текущей страницы, динамическое отображение номеров страниц с многоточием для экономии места.
+- **Кастомный хук `useFetch`** абстрагирует логику загрузки, состояния `loading`, `error` и повторные запросы при изменении URL.
+- Оптимизация перерендеров с помощью `useMemo` для отфильтрованных и отсортированных данных, а также `useCallback` для обработчиков.
+
+## Структура проекта
+```bash
+src/
+├── components/
+│   ├── Table/          – рендер таблицы, колонки с изменяемой шириной
+│   ├── Filters/        – поля фильтрации + кнопка сброса
+│   ├── Pagination/     – пагинация с динамическим отображением страниц
+│   └── Modal/          – детальная карточка пользователя
+├── hooks/
+│   └── useFetch.js     – кастомный хук для запросов к API
+├── App.jsx             – главный компонент (состояние, логика фильтрации/сортировки)
+├── App.css             – глобальные стили
+└── main.jsx            – точка входа
+```
+
+## Установка и запуск
+
+```bash
+git clone https://github.com/TerenoDev/infotecs-intern-table-task.git
+cd infotecs-intern-table-task
+npm install
+npm run dev        # режим разработки
+npm run build      # продакшн-сборка
+npm run preview    # локальный просмотр сборки
+```
+
+## Деплой
+Автоматический деплой на GitHub Pages через gh-pages:
+
+```bash
+npm run deploy
+```
+## API
+Данные загружаются с  [DummyJSON](https://dummyjson.com) Users API:
+
+GET /users?limit=100 – получение 100 пользователей
+
+Поля: firstName, lastName, age, gender, phone, email, address, height, weight, image и др.
+
+## Планы по развитию
+- Добавление редактирования пользователей
+- Экспорт таблицы в CSV/Excel
+- Тёмная тема
+- Сохранение состояния фильтров в URL
